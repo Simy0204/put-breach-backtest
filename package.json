@@ -6,7 +6,8 @@
   "main": "server.js",
   "scripts": {
     "init-db": "node --disable-warning=ExperimentalWarning scripts/init-db.js",
-    "start": "node --disable-warning=ExperimentalWarning server.js"
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
   },
   "engines": {
     "node": ">=22.13"
