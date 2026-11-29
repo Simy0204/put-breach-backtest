@@ -1,0 +1,19 @@
+{
+  "name": "put-breach-backtest",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backtests how often a cash-secured put strike X% below the market was breached within N days, and the historical break-even premium.",
+  "main": "server.js",
+  "scripts": {
+    "init-db": "node --disable-warning=ExperimentalWarning scripts/init-db.js",
+    "start": "node --disable-warning=ExperimentalWarning server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "author": "Bingchun Chen",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}
