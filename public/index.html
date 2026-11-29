@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Put Strike Breach Backtest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Put Strike Breach Backtest</h1>
+    <p>How often was a strike X% below the market breached within N days, and what premium would have covered the losses?</p>
+  </header>
+
+  <main>
+    <div class="top-row">
+      <!-- Input form. novalidate: the SERVER checks every rule and the page shows its messages. -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">Run a backtest</h2>
+        <form id="backtest-form" novalidate>
+          <div class="field">
+            <label for="assetId">Asset</label>
+            <select id="assetId" name="assetId">
+              <option value="">Loading assets…</option>
+            </select>
+            <small class="field-error" data-for="assetId"></small>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="otmPct">OTM distance (%)</label>
+              <!-- type="text" so any input reaches the server and is validated there -->
+              <input id="otmPct" name="otmPct" type="text" inputmode="decimal" value="10" autocomplete="off">
+              <small class="hint">1 to 50</small>
+              <small class="field-error" data-for="otmPct"></small>
+            </div>
+            <div class="field">
+              <label for="holdDays">Holding period (days)</label>
+              <input id="holdDays" name="holdDays" type="text" inputmode="numeric" value="30" autocomplete="off">
+              <small class="hint">1 to 90</small>
+              <small class="field-error" data-for="holdDays"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="quotedPremiumPct">Quoted premium (% of strike) <span class="optional">optional</span></label>
+            <input id="quotedPremiumPct" name="quotedPremiumPct" type="text" inputmode="decimal" placeholder="e.g. 1.50" autocomplete="off">
+            <small class="field-error" data-for="quotedPremiumPct"></small>
+          </div>
+
+          <button id="run-btn" type="submit">Run backtest</button>
+          <div id="form-message" class="message" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <!-- Result card -->
+      <section class="card" aria-labelledby="result-title">
+        <h2 id="result-title">Result</h2>
+        <div id="result">
+          <p class="empty">Run a backtest to see the breach rate and break-even premium here.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- Saved runs -->
+    <section class="card" aria-labelledby="history-title">
+      <div class="card-head">
+        <h2 id="history-title">Saved runs</h2>
+        <div id="history-message" class="message" role="status" aria-live="polite"></div>
+      </div>
+      <div class="table-wrap">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Saved</th>
+              <th>Asset</th>
+              <th class="num">OTM</th>
+              <th class="num">Days</th>
+              <th class="num">Windows</th>
+              <th class="num">Breaches</th>
+              <th class="num">Avg shortfall</th>
+              <th class="num">Break-even</th>
+              <th class="num">Annualized</th>
+              <th class="num">Quoted</th>
+              <th>Verdict</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+      </div>
+      <p id="history-empty" class="empty" hidden>No saved runs yet. Run a backtest above to add one.</p>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Educational tool using fictional data (USD). Daily closes ignore intraday breaches, past frequency is not a forecast,
+    and break-even ignores fees and interest on collateral. Not trading advice.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
